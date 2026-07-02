@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お別れ遠足プロデュース！〜生活に活きる数学〜</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&family=Yusei+Magic&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Kiwi Maru', serif;
+        }
+        .title-font {
+            font-family: 'Yusei Magic', sans-serif;
+        }
+        .puzzle-piece {
+            transition: all 0.3s ease;
+        }
+        .puzzle-piece:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-amber-50 via-orange-50 to-emerald-50 min-h-screen flex flex-col justify-between text-slate-800">
+
+    <!-- ヘッダー -->
+    <header class="bg-white/90 backdrop-blur border-b border-orange-100 py-4 px-6 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <h1 class="title-font text-xl md:text-2xl text-orange-600 flex items-center gap-2">
+                <i class="fa-solid fa-puzzle-piece rotate-12"></i>
+                <span>お別れ遠足プロデュース！〜数学スキルがつながる瞬間〜</span>
+            </h1>
+            <div>
+                <button onclick="resetGame()" class="text-xs bg-orange-100 hover:bg-orange-200 text-orange-700 py-1.5 px-3 rounded-full transition-all flex items-center gap-1">
+                    <i class="fa-solid fa-rotate-right"></i> 最初から
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- メイン -->
+    <main class="max-w-4xl w-full mx-auto p-4 md:p-6 flex-grow flex flex-col justify-center">
+
+        <!-- ================= スタート画面 ================= -->
+        <div id="screen-start" class="bg-white/95 backdrop-blur rounded-3xl p-6 md:p-10 shadow-xl border border-orange-100 text-center space-y-8 max-w-2xl mx-auto">
+            <div class="space-y-3">
+                <div class="inline-block bg-orange-100 text-orange-700 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">
+                    3月 「1年間のまとめ」特別ミッション
+                </div>
+                <h2 class="title-font text-3xl md:text-4xl text-slate-800 leading-tight">
+                    クラス全員が楽しめる遠足を<br>ゼロから企画・運営しよう！
+                </h2>
+                <p class="text-slate-600 text-sm leading-relaxed max-w-md mx-auto">
+                    アンケート、予算、時間、そしてルートマップ。これまで授業で学んできた4つの数学的スキルをフル活用して、最高の「お別れ遠足」を完成させてください！
+                </p>
+            </div>
+
+            <!-- 画像の4つのピースを再現したグリッド -->
+            <div class="grid grid-cols-2 gap-4 max-w-md mx-auto pt-2">
+                <div class="bg-yellow-50 border border-yellow-200 rounded-2xl p-3 text-left">
+                    <span class="text-xl">📊</span>
+                    <h4 class="font-bold text-xs text-yellow-800 mt-1">1. データ活用</h4>
+                    <p class="text-[10px] text-slate-500">アンケート希望を集計・分類し、円グラフから行き先を決定！</p>
+                </div>
+                <div class="bg-orange-50 border border-orange-200 rounded-2xl p-3 text-left">
+                    <span class="text-xl">🪙</span>
+                    <h4 class="font-bold text-xs text-orange-800 mt-1">2. 金銭・計算</h4>
+                    <p class="text-[10px] text-slate-500">限られた予算内で、交通費や入場料を正確に計算！</p>
+                </div>
+                <div class="bg-pink-50 border border-pink-200 rounded-2xl p-3 text-left">
+                    <span class="text-xl">🕒</span>
+                    <h4 class="font-bold text-xs text-pink-800 mt-1">3. 時間管理</h4>
+                    <p class="text-[10px] text-slate-500">時刻表から、出発〜解散までの完璧な旅程表を作成！</p>
+                </div>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-left">
+                    <span class="text-xl">🗺️</span>
+                    <h4 class="font-bold text-xs text-emerald-800 mt-1">4. 空間把握</h4>
+                    <p class="text-[10px] text-slate-500">目的地のマップを読み解き、最も効率的なルートを設計！</p>
+                </div>
+            </div>
+
+            <button onclick="startMission()" class="w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold py-4 px-8 rounded-2xl shadow-md transition-all text-lg flex items-center justify-center gap-2">
+                <span>プロデュースを開始する！</span>
+                <i class="fa-solid fa-circle-play"></i>
+            </button>
+        </div>
+
+
+        <!-- ================= メインゲーム画面 ================= -->
+        <div id="screen-game" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- 左側：ステータス＆全体状況 -->
+            <div class="lg:col-span-1 space-y-4">
+                <div class="bg-white/90 backdrop-blur rounded-2xl p-5 shadow-md border border-slate-100 space-y-4">
+                    <h3 class="font-bold text-slate-700 border-b pb-2 flex items-center justify-between">
+                        <span><i class="fa-solid fa-clipboard-list text-orange-500 mr-1"></i> 遠足企画ステータス</span>
+                        <span id="current-stage-badge" class="text-xs bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full font-bold">1 / 4</span>
+                    </h3>
+
+                    <!-- 各パラメーター -->
+                    <div class="space-y-3 text-xs">
+                        <!-- 企画力スコア -->
+                        <div>
+                            <div class="flex justify-between font-bold text-slate-600 mb-1">
+                                <span><i class="fa-solid fa-graduation-cap text-orange-500 mr-1"></i> 数学的プロデュース力</span>
+                                <span id="val-score">0 点</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                <div id="bar-score" class="bg-orange-500 h-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- 予算消費進捗 -->
+                        <div>
+                            <div class="flex justify-between font-bold text-slate-600 mb-1">
+                                <span><i class="fa-solid fa-coins text-amber-500 mr-1"></i> クラス予算（残高）</span>
+                                <span id="val-budget">¥0 / ¥90,000</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                <div id="bar-budget" class="bg-amber-400 h-full transition-all duration-500" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- スキルのつながりマップ (画像再現) -->
+                <div class="bg-white/90 backdrop-blur rounded-2xl p-5 shadow-md border border-slate-100">
+                    <h4 class="font-bold text-xs text-slate-500 mb-3"><i class="fa-solid fa-circle-nodes mr-1 text-orange-400"></i> スキルが繋がるパズル</h4>
+                    <div class="grid grid-cols-2 gap-2 text-center text-[11px] font-bold">
+                        <div id="puzzle-1" class="border border-slate-200 bg-slate-50 text-slate-400 p-2.5 rounded-xl transition-all">
+                            📊 データ活用
+                        </div>
+                        <div id="puzzle-2" class="border border-slate-200 bg-slate-50 text-slate-400 p-2.5 rounded-xl transition-all">
+                            🪙 金銭・計算
+                        </div>
+                        <div id="puzzle-3" class="border border-slate-200 bg-slate-50 text-slate-400 p-2.5 rounded-xl transition-all">
+                            🕒 時間管理
+                        </div>
+                        <div id="puzzle-4" class="border border-slate-200 bg-slate-50 text-slate-400 p-2.5 rounded-xl transition-all">
+                            🗺️ 空間把握
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右側：ミッションプレイエリア -->
+            <div class="lg:col-span-2 space-y-4">
+                <div class="bg-white/95 backdrop-blur rounded-3xl p-6 md:p-8 shadow-lg border border-orange-100 flex flex-col justify-between min-h-[500px]">
+                    
+                    <!-- ミッション見出し -->
+                    <div class="space-y-4 flex-grow">
+                        <div class="flex justify-between items-center">
+                            <span id="mission-step" class="text-xs bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md font-bold">MISSION 1</span>
+                            <span id="mission-title" class="text-xs font-bold px-2.5 py-1 rounded-md bg-yellow-100 text-yellow-800">データ活用フェーズ</span>
+                        </div>
+
+                        <!-- 問題文・解説 -->
+                        <div class="space-y-2">
+                            <h3 id="mission-headline" class="title-font text-xl md:text-2xl text-slate-800">アンケートを集計して行き先を決めよう！</h3>
+                            <p id="mission-guide" class="text-slate-600 text-sm leading-relaxed">
+                                クラス30人に「どこに行きたいか」のアンケートをとりました。まずはデータを正しく集計して、どの場所が一番人気か把握しましょう。
+                            </p>
+                        </div>
+
+                        <!-- 各ミッションごとの動的コンテンツ表示エリア -->
+                        <div id="mission-interactive-area" class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                            <!-- JS側でコンテンツを入れ替える -->
+                        </div>
+                    </div>
+
+                    <!-- 選択肢と回答エリア -->
+                    <div class="border-t border-slate-100 pt-6 mt-6">
+                        <div id="feedback-box" class="hidden mb-4 p-4 rounded-xl text-sm font-medium transition-all"></div>
+                        <div id="action-container" class="space-y-2">
+                            <!-- 選択ボタン群 -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- ================= エンディング・結果発表 ================= -->
+        <div id="screen-result" class="hidden bg-white/95 backdrop-blur rounded-3xl p-6 md:p-10 shadow-xl border border-orange-100 text-center space-y-8 max-w-2xl mx-auto">
+            <div class="space-y-3">
+                <div class="inline-block bg-orange-100 text-orange-700 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">
+                    Mission Accomplished
+                </div>
+                <h2 id="result-title" class="title-font text-3xl text-slate-800 leading-tight">
+                    プロデュース完了！<br>これがみんなの「お別れ遠足しおり」だ！
+                </h2>
+                <div class="text-7xl py-2" id="result-emoji">🚌🎉</div>
+                <p id="result-evaluation" class="text-slate-600 text-sm md:text-base leading-relaxed max-w-lg mx-auto">
+                    数学の4つのスキルを見事に使いこなし、素晴らしい遠足プランを作り上げました！
+                </p>
+            </div>
+
+            <!-- 4つのスキルの結果評価 -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-left max-w-xl mx-auto">
+                <div class="bg-yellow-50/50 p-3 rounded-xl border border-yellow-100">
+                    <span class="text-xs text-slate-500 block">📊 データ活用</span>
+                    <span id="res-score-data" class="font-bold text-sm text-yellow-700">クリア</span>
+                </div>
+                <div class="bg-orange-50/50 p-3 rounded-xl border border-orange-100">
+                    <span class="text-xs text-slate-500 block">🪙 金銭・計算</span>
+                    <span id="res-score-money" class="font-bold text-sm text-orange-700">クリア</span>
+                </div>
+                <div class="bg-pink-50/50 p-3 rounded-xl border border-pink-100">
+                    <span class="text-xs text-slate-500 block">🕒 時間管理</span>
+                    <span id="res-score-time" class="font-bold text-sm text-pink-700">クリア</span>
+                </div>
+                <div class="bg-emerald-50/50 p-3 rounded-xl border border-emerald-100">
+                    <span class="text-xs text-slate-500 block">🗺️ 空間把握</span>
+                    <span id="res-score-space" class="font-bold text-sm text-emerald-700">クリア</span>
+                </div>
+            </div>
+
+            <!-- 完成したしおり -->
+            <div class="bg-orange-50/20 border-2 border-dashed border-orange-200 rounded-2xl p-6 text-left max-w-md mx-auto space-y-4">
+                <h4 class="font-bold text-center text-orange-800 border-b border-orange-100 pb-2 flex items-center justify-center gap-1">
+                    <i class="fa-solid fa-book-open"></i> お別れ遠足のしおり
+                </h4>
+                <div class="space-y-2 text-xs text-slate-700">
+                    <p><span class="font-bold text-orange-700">◆ 行き先：</span> <span id="shiori-dest">---</span></p>
+                    <p><span class="font-bold text-orange-700">◆ 1人あたりの予算：</span> <span id="shiori-budget">---</span></p>
+                    <p><span class="font-bold text-orange-700">◆ 電車のスケジュール：</span> <span id="shiori-schedule">---</span></p>
+                    <p><span class="font-bold text-orange-700">◆ 現地の散策ルート：</span> <span id="shiori-route">---</span></p>
+                </div>
+            </div>
+
+            <button onclick="resetGame()" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 px-8 rounded-2xl transition-all">
+                もう一度プロデュースする！
+            </button>
+        </div>
+
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-4 text-center border-t border-slate-800 mt-6">
+        <div class="max-w-4xl mx-auto px-4 space-y-1">
+            <p>「個別に学んだ数学的スキルが繋がり、生徒自身の力でプロジェクトを完遂する」</p>
+            <p class="text-[10px] text-slate-500">© 2026 生活に活きる数学教育プロジェクト.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ================= ゲームデータと状態 =================
+        let gameStage = 1; // 1 to 4
+        let score = 0;
+        let selectedDest = ''; // 'zoo', 'park', 'museum'
+        let classBudget = 90000; // クラス全体予算 3,000円 * 30人
+        let answersLog = {
+            data: false,
+            money: false,
+            time: false,
+            space: false
+        };
+
+        // しおり用の記録
+        let planDetails = {
+            destination: '',
+            costPerPerson: '',
+            trainTimes: '',
+            routeDescription: ''
+        };
+
+        // 各問題の設定
+        const stageConfigs = {
+            1: {
+                step: "MISSION 1",
+                badgeClass: "bg-yellow-100 text-yellow-800 border border-yellow-200",
+                badgeText: "データ活用フェーズ",
+                headline: "アンケートを集計し、円グラフから行き先を導き出そう！",
+                guide: "クラス全員30人に聞いた希望先のデータです。まずは正しく分類整理をしましょう。どれが一番人気でしょうか？",
+            },
+            2: {
+                step: "MISSION 2",
+                badgeClass: "bg-orange-100 text-orange-800 border border-orange-200",
+                badgeText: "金銭・計算フェーズ",
+                headline: "限られた予算内で、交通費と昼食代を計算しよう！",
+                guide: "クラス全員（30人）の全体の予算上限は「90,000円」です。3つの選択肢のうち、予算内に収まりつつ最も満足度の高くなる最適なプランはどれでしょう？（四則計算を正しく使って計算してね！）",
+            },
+            3: {
+                step: "MISSION 3",
+                badgeClass: "bg-pink-100 text-pink-800 border border-pink-200",
+                badgeText: "時間管理フェーズ",
+                headline: "電車の時刻表を読み込み、安全で最適な旅程表をつくろう！",
+                guide: "目的地の最寄り駅に「10:00」までに到着し、現地で十分に活動して「15:30」までに学校に戻れる、もっとも安全で余裕のある電車のダイヤを選びましょう。",
+            },
+            4: {
+                step: "MISSION 4",
+                badgeClass: "bg-emerald-100 text-emerald-800 border border-emerald-200",
+                badgeText: "空間把握フェーズ",
+                headline: "目的地のマップを解き明かし、効率的なルートを設計しよう！",
+                guide: "現地での滞在時間は限られています。目的地の「見どころスポット4箇所（A, B, C, D）」をすべて最短距離で効率よく回り、出発点に戻ってくる一筆書きルートを設計しましょう。",
+            }
+        };
+
+        // ================= 初期化・起動 =================
+        function startMission() {
+            document.getElementById('screen-start').classList.add('hidden');
+            document.getElementById('screen-game').classList.remove('hidden');
+            gameStage = 1;
+            score = 0;
+            classBudget = 90000;
+            answersLog = { data: false, money: false, time: false, space: false };
+            
+            // パズルピースのハイライト初期化
+            for(let i=1; i<=4; i++) {
+                const p = document.getElementById(`puzzle-${i}`);
+                p.className = "border border-slate-200 bg-slate-50 text-slate-400 p-2.5 rounded-xl transition-all";
+            }
+
+            loadStage();
+        }
+
+        function updateLeftPanel() {
+            document.getElementById('current-stage-badge').innerText = `${gameStage} / 4`;
+            document.getElementById('val-score').innerText = `${score} 点`;
+            document.getElementById('bar-score').style.width = `${(score / 100) * 100}%`;
+
+            document.getElementById('val-budget').innerText = `¥${classBudget.toLocaleString()} / ¥90,000`;
+            const budgetPercent = (classBudget / 90000) * 100;
+            document.getElementById('bar-budget').style.width = `${Math.max(0, budgetPercent)}%`;
+            
+            if (classBudget < 0) {
+                document.getElementById('bar-budget').className = "bg-red-500 h-full transition-all duration-500";
+            } else {
+                document.getElementById('bar-budget').className = "bg-amber-400 h-full transition-all duration-500";
+            }
+        }
+
+        // ================= 各ステージのUI構築と読み込み =================
+        function loadStage() {
+            updateLeftPanel();
+            const config = stageConfigs[gameStage];
+            
+            document.getElementById('mission-step').innerText = config.step;
+            document.getElementById('mission-title').className = `text-xs font-bold px-2.5 py-1 rounded-md ${config.badgeClass}`;
+            document.getElementById('mission-title').innerText = config.badgeText;
+            document.getElementById('mission-headline').innerText = config.headline;
+            document.getElementById('mission-guide').innerText = config.guide;
+
+            const interactiveArea = document.getElementById('mission-interactive-area');
+            const actionContainer = document.getElementById('action-container');
+            const feedbackBox = document.getElementById('feedback-box');
+            
+            feedbackBox.classList.add('hidden');
+            interactiveArea.innerHTML = '';
+            actionContainer.innerHTML = '';
+
+            // ハイライトパズルピース
+            const activePuzzle = document.getElementById(`puzzle-${gameStage}`);
+            if (gameStage === 1) activePuzzle.className = "border border-yellow-300 bg-yellow-50 text-yellow-800 p-2.5 rounded-xl font-bold shadow-sm";
+            if (gameStage === 2) activePuzzle.className = "border border-orange-300 bg-orange-50 text-orange-800 p-2.5 rounded-xl font-bold shadow-sm";
+            if (gameStage === 3) activePuzzle.className = "border border-pink-300 bg-pink-50 text-pink-800 p-2.5 rounded-xl font-bold shadow-sm";
+            if (gameStage === 4) activePuzzle.className = "border border-emerald-300 bg-emerald-50 text-emerald-800 p-2.5 rounded-xl font-bold shadow-sm";
+
+            if (gameStage === 1) {
+                renderStage1(interactiveArea, actionContainer);
+            } else if (gameStage === 2) {
+                renderStage2(interactiveArea, actionContainer);
+            } else if (gameStage === 3) {
+                renderStage3(interactiveArea, actionContainer);
+            } else if (gameStage === 4) {
+                renderStage4(interactiveArea, actionContainer);
+            }
+        }
+
+        // --- STAGE 1: データ活用 ---
+        function renderStage1(area, action) {
+            // アンケートデータのビジュアル提示
+            area.innerHTML = `
+                <div class="space-y-4">
+                    <p class="text-xs font-bold text-slate-700">【アンケート結果のローデータ】</p>
+                    <div class="bg-white p-3 rounded-xl border border-slate-200 grid grid-cols-5 gap-1.5 text-center text-xs">
+                        <span class="bg-blue-50 text-blue-700 p-1.5 rounded font-semibold">🐼 動物園</span>
+                        <span class="bg-emerald-50 text-emerald-700 p-1.5 rounded font-semibold">🌳 公園</span>
+                        <span class="bg-blue-50 text-blue-700 p-1.5 rounded font-semibold">🐼 動物園</span>
+                        <span class="bg-purple-50 text-purple-700 p-1.5 rounded font-semibold">🎨 博物館</span>
+                        <span class="bg-emerald-50 text-emerald-700 p-1.5 rounded font-semibold">🌳 公園</span>
+                        <span class="bg-blue-50 text-blue-700 p-1.5 rounded font-semibold">🐼 動物園</span>
+                        <span class="bg-blue-50 text-blue-700 p-1.5 rounded font-semibold">🐼 動物園</span>
+                        <span class="bg-purple-50 text-purple-700 p-1.5 rounded font-semibold">🎨 博物館</span>
+                        <span class="bg-emerald-50 text-emerald-700 p-1.5 rounded font-semibold">🌳 公園</span>
+                        <span class="bg-blue-50 text-blue-700 p-1.5 rounded font-semibold">🐼 動物園</span>
+                        <span class="bg-emerald-50 text-emerald-700 p-1.5 rounded font-semibold">🌳 公園</span>
+                        <span class="bg-blue-50 text-blue-700 p-1.5 rounded font-semibold">🐼 動物園</span>
+                        <span class="bg-purple-50 text-purple-700 p-1.5 rounded font-semibold">🎨 博物館</span>
+                        <span class="bg-blue-50 text-blue-700 p-1.5 rounded font-semibold">🐼 動物園</span>
+                        <span class="bg-blue-50 text-blue-700 p-1.5 rounded font-semibold">🐼 動物園</span>
+                        <span class="bg-emerald-50 text-emerald-700 p-1.5 rounded font-semibold">🌳 公園</span>
+                        <span class="bg-blue-50 text-blue-700 p-1.5 rounded font-semibold">🐼 動物園</span>
+                        <span class="bg-purple-50 text-purple-700 p-1.5 rounded font-semibold">🎨 博物館</span>
+                        <span class="bg-blue-50 text-blue-700 p-1.5 rounded font-semibold">🐼 動物園</span>
+                        <span class="bg-emerald-50 text-emerald-700 p-1.5 rounded font-semibold">🌳 公園</span>
+                        <span class="bg-purple-50 text-purple-700 p-1.5 rounded font-semibold">🎨 博物館</span>
+                        <span class="bg-blue-50 text-blue-700 p-1.5 rounded font-semibold">🐼 動物園</span>
+                        <span class="bg-blue-50 text-blue-700 p-1.5 rounded font-semibold">🐼 動物園</span>
+                        <span class="bg-emerald-50 text-emerald-700 p-1.5 rounded font-semibold">🌳 公園</span>
+                        <span class="bg-blue-50 text-blue-700 p-1.5 rounded font-semibold">🐼 動物園</span>
+                        <span class="bg-blue-50 text-blue-700 p-1.5 rounded font-semibold">🐼 動物園</span>
+                        <span class="bg-purple-50 text-purple-700 p-1.5 rounded font-semibold">🎨 博物館</span>
+                        <span class="bg-emerald-50 text-emerald-700 p-1.5 rounded font-semibold">🌳 公園</span>
+                        <span class="bg-blue-50 text-blue-700 p-1.5 rounded font-semibold">🐼 動物園</span>
+                        <span class="bg-blue-50 text-blue-700 p-1.5 rounded font-semibold">🐼 動物園</span>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-4 bg-white p-4 rounded-xl border border-slate-200">
+                        <div class="w-full md:w-1/2 flex justify-center">
+                            <canvas id="stage1-canvas" width="160" height="160" class="w-40 h-40"></canvas>
+                        </div>
+                        <div class="w-full md:w-1/2 space-y-1.5 text-xs">
+                            <p class="font-bold border-b pb-1">📊 集計表</p>
+                            <p class="flex justify-between"><span>🐼 動物園:</span> <span class="font-bold">17人 (56.7%)</span></p>
+                            <p class="flex justify-between"><span>🌳 公園:</span> <span class="font-bold">7人 (23.3%)</span></p>
+                            <p class="flex justify-between"><span>🎨 博物館:</span> <span class="font-bold">6人 (20.0%)</span></p>
+                            <p class="text-[10px] text-slate-400 mt-2">※割合は四捨五入しています</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Canvasに円グラフを描画
+            setTimeout(() => {
+                const canvas = document.getElementById('stage1-canvas');
+                if (canvas) {
+                    const ctx = canvas.getContext('2d');
+                    const data = [17, 7, 6]; // 動物園、公園、博物館
+                    const colors = ['#3b82f6', '#10b981', '#a855f7'];
+                    let total = data.reduce((a, b) => a + b, 0);
+                    let startAngle = 0;
+
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    for (let i = 0; i < data.length; i++) {
+                        let sliceAngle = (data[i] / total) * 2 * Math.PI;
+                        ctx.beginPath();
+                        ctx.arc(80, 80, 75, startAngle, startAngle + sliceAngle);
+                        ctx.lineTo(80, 80);
+                        ctx.fillStyle = colors[i];
+                        ctx.fill();
+                        startAngle += sliceAngle;
+                    }
+                }
+            }, 50);
+
+            // 選択肢アクション
+            const options = [
+                { id: 'zoo', text: '一番人気の「動物園(17人)」を行き先に決定する！', isCorrect: true, score: 25, destName: "中央記念動物園" },
+                { id: 'park', text: '二番人気の「公園(7人)」を行き先に決定する。', isCorrect: false, score: 10, destName: "フラワー緑地公園" },
+                { id: 'museum', text: '少数意見を尊重して「博物館(6人)」を行き先に決定する。', isCorrect: false, score: 10, destName: "市立歴史科学博物館" }
+            ];
+
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left bg-white border-2 border-slate-200 hover:border-orange-400 rounded-xl p-3 text-xs md:text-sm transition-all hover:bg-orange-50/20";
+                btn.innerText = opt.text;
+                btn.onclick = () => submitStage1(opt);
+                action.appendChild(btn);
+            });
+        }
+
+        function submitStage1(opt) {
+            selectedDest = opt.id;
+            planDetails.destination = opt.destName;
+            answersLog.data = opt.isCorrect;
+            score += opt.score;
+            
+            showFeedback(
+                opt.isCorrect, 
+                opt.isCorrect 
+                    ? `正解！🎉 クラスの過半数(56.7%)の圧倒的希望を得た「${opt.destName}」を行き先に決定しました！データ分析を正しく活用できました。` 
+                    : `なるほど！「${opt.destName}」も魅力的ですが、アンケート結果（データ）の56.7%を占める「動物園」を選んだほうが、クラス全体の満足度はぐっと高くなりそうです。`
+            );
+            
+            proceedToNextBtn(() => {
+                gameStage = 2;
+                loadStage();
+            });
+        }
+
+        // --- STAGE 2: 金銭・計算 ---
+        function renderStage2(area, action) {
+            // ステージ1の選択に基づいて目的地を設定
+            const destName = planDetails.destination || "中央記念動物園";
+
+            area.innerHTML = `
+                <div class="space-y-4">
+                    <div class="bg-amber-50 border border-amber-200 p-3 rounded-xl text-xs space-y-1 text-slate-700">
+                        <p class="font-bold"><i class="fa-solid fa-calculator"></i> 計算の条件：</p>
+                        <p>・クラス全体の予算上限：<b>90,000円</b>（30人 × 1人あたり3,000円）</p>
+                        <p>・目的地：<b>${destName}</b></p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                        <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-col justify-between">
+                            <div>
+                                <span class="bg-rose-100 text-rose-700 font-bold px-2 py-0.5 rounded text-[10px] block w-max mb-2">プランA: リッチプラン</span>
+                                <p class="font-bold text-slate-800">・往復交通費(電車): 1人 ¥800</p>
+                                <p class="font-bold text-slate-800">・入場料: 1人 ¥1,500</p>
+                                <p class="font-bold text-slate-800">・お弁当＆デザート代: 1人 ¥900</p>
+                            </div>
+                            <p class="text-[10px] text-slate-400 mt-2 border-t pt-1">豪華な設備とデザート。しかし高額？</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-col justify-between">
+                            <div>
+                                <span class="bg-emerald-100 text-emerald-700 font-bold px-2 py-0.5 rounded text-[10px] block w-max mb-2">プランB: バランスプラン</span>
+                                <p class="font-bold text-slate-800">・往復交通費(電車): 1人 ¥800</p>
+                                <p class="font-bold text-slate-800">・入場料: 1人 ¥1,200</p>
+                                <p class="font-bold text-slate-800">・お弁当代(全員共通): 1人 ¥800</p>
+                            </div>
+                            <p class="text-[10px] text-slate-400 mt-2 border-t pt-1">しっかりお弁当も食べられてお得な団体料金割引適用！</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-col justify-between">
+                            <div>
+                                <span class="bg-blue-100 text-blue-700 font-bold px-2 py-0.5 rounded text-[10px] block w-max mb-2">プランC: 超節約プラン</span>
+                                <p class="font-bold text-slate-800">・往復交通費(徒歩/自転車): 1人 ¥0</p>
+                                <p class="font-bold text-slate-800">・入場料(学生割引): 1人 ¥1,000</p>
+                                <p class="font-bold text-slate-800">・お弁当(持参): 1人 ¥0</p>
+                            </div>
+                            <p class="text-[10px] text-slate-400 mt-2 border-t pt-1">お金はほぼかからないが、少し物寂しい…？</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // 計算クイズ
+            const options = [
+                { 
+                    id: 'A', 
+                    text: 'プランAを選択する (1人計3,200円 ➔ 30人で総額96,000円)', 
+                    isCorrect: false, 
+                    score: 5, 
+                    cost: 3200, 
+                    desc: "プランA" 
+                },
+                { 
+                    id: 'B', 
+                    text: 'プランBを選択する (1人計2,800円 ➔ 30人で総額84,000円)', 
+                    isCorrect: true, 
+                    score: 25, 
+                    cost: 2800, 
+                    desc: "プランB（往復電車・お弁当付き）" 
+                },
+                { 
+                    id: 'C', 
+                    text: 'プランCを選択する (1人計1,000円 ➔ 30人で総額30,000円)', 
+                    isCorrect: false, 
+                    score: 15, 
+                    cost: 1000, 
+                    desc: "プランC（徒歩・お弁当持参）" 
+                }
+            ];
+
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left bg-white border-2 border-slate-200 hover:border-orange-400 rounded-xl p-3 text-xs md:text-sm transition-all hover:bg-orange-50/20";
+                btn.innerText = opt.text;
+                btn.onclick = () => submitStage2(opt);
+                action.appendChild(btn);
+            });
+        }
+
+        function submitStage2(opt) {
+            const totalCost = opt.cost * 30;
+            classBudget -= totalCost;
+            planDetails.costPerPerson = `${opt.cost.toLocaleString()}円 (30人で計${totalCost.toLocaleString()}円)`;
+            answersLog.money = opt.isCorrect;
+            score += opt.score;
+
+            let fbText = "";
+            if (opt.id === 'A') {
+                fbText = `あちゃー！計算してみましょう。1人3,200円×30人＝96,000円。予算の90,000円をオーバーしてしまい、赤字になってしまいました！`;
+            } else if (opt.id === 'B') {
+                fbText = `大正解！🎉 1人2,800円×30人＝84,000円。予算90,000円以内にバッチリ収まり、さらに余剰金が6,000円残ります（これは現地でおやつ代や思い出作りのゲームに使えますね！）。`;
+            } else {
+                fbText = `予算内には収まりましたが、せっかくのお別れ遠足なので、もう少しお金をかけて美味しいお弁当や電車移動を楽しんだ方がみんな喜んだかもしれません！`;
+            }
+
+            showFeedback(opt.isCorrect, fbText);
+            proceedToNextBtn(() => {
+                gameStage = 3;
+                loadStage();
+            });
+        }
+
+        // --- STAGE 3: 時間管理 ---
+        function renderStage3(area, action) {
+            area.innerHTML = `
+                <div class="space-y-4">
+                    <div class="bg-pink-50 border border-pink-200 p-3 rounded-xl text-xs space-y-1 text-slate-700">
+                        <p class="font-bold"><i class="fa-regular fa-clock"></i> 旅程の必須ルール：</p>
+                        <p>① 行きの到着：<b>「10:00」</b>までに目的地最寄り駅に着くこと（開園に合わせる）</p>
+                        <p>② 帰りの学校到着：夕方の部活動や安全面を考慮して<b>「15:30」</b>までに学校に戻ること</p>
+                        <p>③ 所要時間：駅から目的地は徒歩10分。電車の乗車時間は片道40分。駅から学校は徒歩10分。</p>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-3 text-xs">
+                        <p class="font-bold border-b pb-1"><i class="fa-solid fa-train"></i> 電車時刻表候補</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <div class="p-2.5 bg-slate-50 rounded-lg">
+                                <p class="font-bold text-rose-600">ダイヤ① (ギリギリ攻め)</p>
+                                <p class="text-[11px] text-slate-500 mt-1">往路: 学校9:10発 ➔ 駅9:20 ➔ 電車9:25発 ➔ 最寄駅10:05着</p>
+                                <p class="text-[11px] text-slate-500">復路: 最寄駅14:35発 ➔ 電車14:40発 ➔ 駅15:20着 ➔ 学校15:30着</p>
+                            </div>
+                            <div class="p-2.5 bg-slate-50 rounded-lg">
+                                <p class="font-bold text-emerald-600">ダイヤ② (安心セーフティ)</p>
+                                <p class="text-[11px] text-slate-500 mt-1">往路: 学校8:50発 ➔ 駅9:00 ➔ 電車9:05発 ➔ 最寄駅9:45着</p>
+                                <p class="text-[11px] text-slate-500">復路: 最寄駅14:15発 ➔ 電車14:20発 ➔ 駅15:00着 ➔ 学校15:10着</p>
+                            </div>
+                            <div class="p-2.5 bg-slate-50 rounded-lg">
+                                <p class="font-bold text-blue-600">ダイヤ③ (超早朝スタート)</p>
+                                <p class="text-[11px] text-slate-500 mt-1">往路: 学校7:50発 ➔ 駅8:00 ➔ 電車8:05発 ➔ 最寄駅8:45着</p>
+                                <p class="text-[11px] text-slate-500">復路: 最寄駅13:15発 ➔ 電車13:20発 ➔ 駅14:00着 ➔ 学校14:10着</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const options = [
+                { id: '1', text: 'ダイヤ①を選ぶ（乗車時間は短縮できるが遅刻のリスク？）', isCorrect: false, score: 5, timeDesc: "往路9:05着 / 復路15:30ギリギリ学校着" },
+                { id: '2', text: 'ダイヤ②を選ぶ（行きは9:45着、帰りも15:10学校着で安全！）', isCorrect: true, score: 25, timeDesc: "往路9:45着 / 復路15:10学校着（安全な余裕あり）" },
+                { id: '3', text: 'ダイヤ③を選ぶ（朝が早すぎて、みんなが寝坊するかも？）', isCorrect: false, score: 15, timeDesc: "往路8:45着 / 復路14:10学校着（朝が早すぎる）" }
+            ];
+
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left bg-white border-2 border-slate-200 hover:border-orange-400 rounded-xl p-3 text-xs md:text-sm transition-all hover:bg-orange-50/20";
+                btn.innerText = opt.text;
+                btn.onclick = () => submitStage3(opt);
+                action.appendChild(btn);
+            });
+        }
+
+        function submitStage3(opt) {
+            planDetails.trainTimes = opt.timeDesc;
+            answersLog.time = opt.isCorrect;
+            score += opt.score;
+
+            let fbText = "";
+            if (opt.id === '1') {
+                fbText = `ダイヤ①は少し危険です！行きの最寄り駅到着が「10:05」になってしまい、10:00の集合・開園時間に遅れてしまいます。さらに帰りも「15:30ぴったり」なので電車の遅延に対応できません。`;
+            } else if (opt.id === '2') {
+                fbText = `大正解！🎉 行きは9:45着なので徒歩10分で9:55にゲート前に到着でき、10:00開園にぴったりです。帰りも15:10学校着なので、トラブルがあってもカバーできます。時間管理スキル抜群です！`;
+            } else {
+                fbText = `ダイヤ③だと無事にスケジュールはこなせますが、朝が早すぎて「お弁当を作る保護者の方々」や「朝が弱い友達」に少し負担が大きい計画になってしまいました。`;
+            }
+
+            showFeedback(opt.isCorrect, fbText);
+            proceedToNextBtn(() => {
+                gameStage = 4;
+                loadStage();
+            });
+        }
+
+        // --- STAGE 4: 空間把握 ---
+        function renderStage4(area, action) {
+            area.innerHTML = `
+                <div class="space-y-4">
+                    <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl text-xs space-y-1 text-slate-700">
+                        <p class="font-bold"><i class="fa-solid fa-map"></i> 効率的な散策マップ：</p>
+                        <p>・広場(スタート地点 S)から出発し、<b>「A: ふれあい広場」「B: パンダ舎」「C: 展望食堂」「D: アスレチック」</b>を巡り、再び<b>「S」</b>に戻るルートです。</p>
+                        <p>・各区間の移動時間（コスト）を最小に抑えて、最も疲れずたくさん遊べるルートを選ぼう！</p>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row items-center gap-4 bg-white p-4 rounded-xl border border-slate-200">
+                        <!-- マップビジュアル -->
+                        <div class="w-full md:w-1/2 flex justify-center">
+                            <svg viewBox="0 0 200 200" class="w-44 h-44">
+                                <!-- 頂点ノード -->
+                                <circle cx="100" cy="180" r="14" fill="#64748b"/> <!-- S -->
+                                <text x="100" y="184" font-size="10" fill="white" font-weight="bold" text-anchor="middle">S</text>
+
+                                <circle cx="30" cy="110" r="14" fill="#10b981"/> <!-- A -->
+                                <text x="30" y="114" font-size="10" fill="white" font-weight="bold" text-anchor="middle">A</text>
+
+                                <circle cx="60" cy="40" r="14" fill="#10b981"/> <!-- B -->
+                                <text x="60" y="44" font-size="10" fill="white" font-weight="bold" text-anchor="middle">B</text>
+
+                                <circle cx="140" cy="40" r="14" fill="#10b981"/> <!-- C -->
+                                <text x="140" y="44" font-size="10" fill="white" font-weight="bold" text-anchor="middle">C</text>
+
+                                <circle cx="170" cy="110" r="14" fill="#10b981"/> <!-- D -->
+                                <text x="170" y="114" font-size="10" fill="white" font-weight="bold" text-anchor="middle">D</text>
+
+                                <!-- エッジ(道と移動時間分表示) -->
+                                <line x1="100" y1="180" x2="30" y2="110" stroke="#94a3b8" stroke-width="2"/>
+                                <text x="55" y="155" font-size="9" font-weight="bold" fill="#475569">5分</text>
+
+                                <line x1="30" y1="110" x2="60" y2="40" stroke="#94a3b8" stroke-width="2"/>
+                                <text x="35" y="80" font-size="9" font-weight="bold" fill="#475569">5分</text>
+
+                                <line x1="60" y1="40" x2="140" y2="40" stroke="#94a3b8" stroke-width="2"/>
+                                <text x="100" y="35" font-size="9" font-weight="bold" fill="#475569">10分</text>
+
+                                <line x1="140" y1="40" x2="170" y2="110" stroke="#94a3b8" stroke-width="2"/>
+                                <text x="165" y="80" font-size="9" font-weight="bold" fill="#475569">5分</text>
+
+                                <line x1="170" y1="110" x2="100" y2="180" stroke="#94a3b8" stroke-width="2"/>
+                                <text x="145" y="155" font-size="9" font-weight="bold" fill="#475569">5分</text>
+
+                                <!-- ショートカット路(対角線) -->
+                                <line x1="30" y1="110" x2="170" y2="110" stroke="#f43f5e" stroke-width="2" stroke-dasharray="4"/>
+                                <text x="100" y="105" font-size="9" font-weight="bold" fill="#f43f5e">中央通り: 8分</text>
+                            </svg>
+                        </div>
+                        <div class="w-full md:w-1/2 text-xs space-y-1">
+                            <p class="font-bold border-b pb-1"><i class="fa-solid fa-route text-rose-500"></i> 各区間の歩行時間：</p>
+                            <p>・SからA：5分　/　SからD：5分</p>
+                            <p>・AからB：5分　/　CからD：5分</p>
+                            <p>・BからC：10分</p>
+                            <p>・AからD（中央ショートカット路）：<b>8分</b></p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const options = [
+                { 
+                    id: 'round', 
+                    text: '外周ルート：S ➔ A ➔ B ➔ C ➔ D ➔ S (移動合計：30分)', 
+                    isCorrect: true, 
+                    score: 25, 
+                    routeDesc: "外周をまわるルート（合計歩行時間 30分）" 
+                },
+                { 
+                    id: 'cross', 
+                    text: 'ジグザグルート：S ➔ A ➔ D ➔ C ➔ B ➔ A ➔ S (移動合計：36分、戻り重複あり)', 
+                    isCorrect: false, 
+                    score: 10, 
+                    routeDesc: "ジグザグ移動ルート（非効率）" 
+                },
+                { 
+                    id: 'half', 
+                    text: 'ショートカット多用：S ➔ A ➔ D ➔ S (移動合計：18分、BとCに行かない)', 
+                    isCorrect: false, 
+                    score: 5, 
+                    routeDesc: "一部のスポットを諦めた時短ルート" 
+                }
+            ];
+
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left bg-white border-2 border-slate-200 hover:border-orange-400 rounded-xl p-3 text-xs md:text-sm transition-all hover:bg-orange-50/20";
+                btn.innerText = opt.text;
+                btn.onclick = () => submitStage4(opt);
+                action.appendChild(btn);
+            });
+        }
+
+        function submitStage4(opt) {
+            planDetails.routeDescription = opt.routeDesc;
+            answersLog.space = opt.isCorrect;
+            score += opt.score;
+
+            let fbText = "";
+            if (opt.id === 'round') {
+                fbText = `完璧です！🎉 外周を一方向に回ることで「5 + 5 + 10 + 5 + 5 ＝ 30分」の最小の歩行時間ですべてのスポット（A, B, C, D）を漏れなく、重複なしで巡ることができます。一番効率的ですね！`;
+            } else if (opt.id === 'cross') {
+                fbText = `ジグザグに行き来すると、同じ道を何度も往復することになり、合計「5 + 8 + 5 + 10 + 5 + 5 ＝ 38分」と足が疲れるルートになってしまいます。一筆書きで綺麗に進むのがポイントです！`;
+            } else {
+                fbText = `歩行時間は18分と短いですが、重要な見どころスポットであるB（パンダ舎）とC（展望食堂）を飛ばしてしまいました。これではせっかくの遠足の楽しさが半分になってしまいます！`;
+            }
+
+            showFeedback(opt.isCorrect, fbText);
+            proceedToNextBtn(() => {
+                endGame();
+            });
+        }
+
+        // ================= アクション補助 =================
+        function showFeedback(isCorrect, text) {
+            const fbBox = document.getElementById('feedback-box');
+            fbBox.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-red-100', 'text-red-800');
+            
+            if (isCorrect) {
+                fbBox.className = "p-4 rounded-xl text-xs md:text-sm font-medium bg-emerald-100 text-emerald-800 border border-emerald-200 shadow-sm";
+            } else {
+                fbBox.className = "p-4 rounded-xl text-xs md:text-sm font-medium bg-amber-50 text-amber-800 border border-amber-200 shadow-sm";
+            }
+            fbBox.innerHTML = `
+                <div class="flex items-start gap-2">
+                    <span class="text-lg">${isCorrect ? '✨' : '💡'}</span>
+                    <div>${text}</div>
+                </div>
+            `;
+        }
+
+        function proceedToNextBtn(callback) {
+            const action = document.getElementById('action-container');
+            action.innerHTML = ''; // 回答ボタンを消す
+            
+            const nextBtn = document.createElement('button');
+            nextBtn.className = "w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 px-6 rounded-xl text-sm transition-all flex items-center justify-center gap-1 mt-2";
+            nextBtn.innerHTML = `次のミッションへ進む <i class="fa-solid fa-arrow-right"></i>`;
+            nextBtn.onclick = callback;
+            action.appendChild(nextBtn);
+        }
+
+        // ================= ゲームオーバー/エンディング =================
+        function endGame() {
+            document.getElementById('screen-game').classList.add('hidden');
+            document.getElementById('screen-result').classList.remove('hidden');
+
+            // しおりへの反映
+            document.getElementById('shiori-dest').innerText = planDetails.destination || "中央記念動物園";
+            document.getElementById('shiori-budget').innerText = planDetails.costPerPerson || "1人あたり 2,800円";
+            document.getElementById('shiori-schedule').innerText = planDetails.trainTimes || "安全ダイヤ採用";
+            document.getElementById('shiori-route').innerText = planDetails.routeDescription || "効率的外周ルート";
+
+            // 個別評価テキスト
+            document.getElementById('res-score-data').innerText = answersLog.data ? "💯 優秀賞" : "⚠️ 要復習";
+            document.getElementById('res-score-money').innerText = answersLog.money ? "💯 優秀賞" : "⚠️ 要復習";
+            document.getElementById('res-score-time').innerText = answersLog.time ? "💯 優秀賞" : "⚠️ 要復習";
+            document.getElementById('res-score-space').innerText = answersLog.space ? "💯 優秀賞" : "⚠️ 要復習";
+
+            // 総合ランク
+            let resTitle = "";
+            let resEmoji = "";
+            let resEval = "";
+
+            if (score === 100) {
+                resEmoji = "🏆✨";
+                resTitle = "数学マスター！完璧な遠足プロデューサー";
+                resEval = "すべての計算・分析・管理・設計ミッションを最高の選択肢でクリアしました！バラバラに見えた授業のスキルが、生活の実践的な課題に繋がった素晴らしい瞬間です。クラスのみんなも大喜びで思い出を作っています！";
+            } else if (score >= 70) {
+                resEmoji = "🥈🚌";
+                resTitle = "素晴らしいプロデュース！楽しいお別れ遠足";
+                resEval = "多少の計算ミスやハプニングの余地はありましたが、クラス全員が快適に楽しめる遠足プランを見事プロデュースしました！惜しかったミッションを次はパーフェクトに目指してみましょう！";
+            } else if (score >= 40) {
+                resEmoji = "🥉🎒";
+                resTitle = "あと一歩！がんばったプロデュース";
+                resEval = "最後までみんなのために遠足を計画してくれてありがとう！もう一回、計算や時間配分を落ち着いてやり直してみると、もっとたくさんの人がハッピーになるパーフェクトな旅程表になりますよ。";
+            } else {
+                resEmoji = "🌧️🤔";
+                resTitle = "赤字や遅刻が発生かも…！？要改善プラン";
+                resEval = "ちょっとトラブルが多い遠足プランになってしまいました（予算オーバーや遅刻の心配など）。失敗は成功の基！各スキルの解説を読み返して、もう一度『最高のしおり』に挑戦してみましょう。";
+            }
+
+            document.getElementById('result-emoji').innerText = resEmoji;
+            document.getElementById('result-title').innerHTML = resTitle;
+            document.getElementById('result-evaluation').innerText = resEval;
+        }
+
+        // ================= リセット =================
+        function resetGame() {
+            gameStage = 1;
+            score = 0;
+            selectedDest = '';
+            classBudget = 90000;
+            answersLog = { data: false, money: false, time: false, space: false };
+            planDetails = { destination: '', costPerPerson: '', trainTimes: '', routeDescription: '' };
+
+            document.getElementById('screen-result').classList.add('hidden');
+            document.getElementById('screen-game').classList.add('hidden');
+            document.getElementById('screen-start').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
